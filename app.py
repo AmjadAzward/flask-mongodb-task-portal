@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, redirect
 from db import collection
 
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
@@ -6,6 +6,10 @@ app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/favicon.ico')
+def favicon():
+    return redirect('/static/favicon.svg', code=307)
 
 @app.route('/submit', methods=['POST'])
 def submit():

@@ -4,6 +4,7 @@
 
 <br/>
 
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://flask-mongodb-task-portal.vercel.app)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.x-009688?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
@@ -11,9 +12,9 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 
-**A clean, minimal full-stack task submission app powered by Flask, Vanilla JavaScript, and MongoDB.**
+**A clean, modern full-stack task submission portal powered by Flask, Vanilla JavaScript, and MongoDB.**
 
-[Overview](#overview) | [Architecture](#architecture) | [Project Structure](#project-structure) | [Quick Start](#quick-start) | [API Reference](#api-reference) | [Database Schema](#database-schema)
+[Live Demo](https://flask-mongodb-task-portal.vercel.app) | [Overview](#overview) | [Architecture](#architecture) | [Project Structure](#project-structure) | [Quick Start](#quick-start) | [Vercel Deployment](#vercel-deployment) | [API Reference](#api-reference) | [Database Schema](#database-schema)
 
 </div>
 
@@ -60,16 +61,18 @@ flowchart LR
 ## Project Structure
 
 ```text
-task1-flask-mongodb/
+flask-mongodb-task-portal/
 ├── assets/
 │   └── banner.svg          # Vector header graphic for documentation
 ├── public/
 │   └── static/
+│       ├── favicon.svg     # Vector browser tab icon
 │       ├── script.js       # Form validation, live preview, theme toggle, and Fetch API call
 │       └── style.css       # Modern responsive layout, light/dark themes, and animations
 ├── templates/
 │   └── index.html          # Task submission form UI
 ├── .env                    # MongoDB connection URI configuration
+├── .gitignore              # Ignored cache and local Vercel metadata files
 ├── app.py                  # Flask application and route handlers
 ├── db.py                   # MongoDB client, database, and collection setup
 ├── requirements.txt        # Python package dependencies
@@ -113,6 +116,17 @@ python3 app.py
 
 > [!IMPORTANT]
 > Flask starts in debug mode by default on `http://127.0.0.1:5000`. Open that URL in your browser to access the Task Submission form.
+
+---
+
+## Vercel Deployment
+
+![Production](https://img.shields.io/badge/Environment-Production-0F766E?style=flat-square)
+![Framework Flask](https://img.shields.io/badge/Framework-Flask-0284C7?style=flat-square)
+
+- **Live URL:** [https://flask-mongodb-task-portal.vercel.app](https://flask-mongodb-task-portal.vercel.app)
+- **Static Assets:** Served from `public/static/` directly via Vercel's Edge CDN while remaining mapped to `/static/` locally in [`app.py`](app.py).
+- **Production Database:** Configure `MONGO_URI` in **Vercel Project Settings -> Environment Variables** (e.g., a MongoDB Atlas connection string) so `POST /submit` persists tasks remotely.
 
 ---
 
@@ -160,6 +174,7 @@ Validates the incoming JSON payload and inserts the task document into MongoDB.
 | :--- | :--- | :--- |
 | ![200 OK](https://img.shields.io/badge/200-OK-16A34A?style=flat-square) | Task inserted into MongoDB | `{"message": "Task submitted successfully!"}` |
 | ![400 Bad Request](https://img.shields.io/badge/400-Bad%20Request-DC2626?style=flat-square) | One or more required fields missing or empty | `{"message": "Please fill in all fields."}` |
+| ![503 Service Unavailable](https://img.shields.io/badge/503-Service%20Unavailable-D97706?style=flat-square) | MongoDB server unreachable or misconfigured | `{"message": "Database unavailable. Check MONGO_URI configuration."}` |
 
 ---
 
@@ -174,7 +189,7 @@ Data is stored in MongoDB using the configuration defined in [`db.py`](db.py):
 | **Default URI** | `mongodb://localhost:27017` |
 
 > [!WARNING]
-> Ensure the MongoDB server is reachable before submitting the form; otherwise `collection.insert_one(data)` will raise a connection error in debug mode.
+> Ensure the MongoDB server is reachable via `MONGO_URI`; otherwise `POST /submit` times out after 5 seconds and returns HTTP `503`.
 
 ---
 
