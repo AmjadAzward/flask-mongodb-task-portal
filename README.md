@@ -26,8 +26,8 @@
 
 | Capability | Description | Technology |
 | :--- | :--- | :--- |
-| **Web Interface** | Single-page HTML5 task submission form with client validation | `templates/index.html` |
-| **Async Submission** | Non-blocking JSON `POST` request with live status feedback | `static/script.js` |
+| **Web Interface** | Responsive HTML5 task submission UI with live preview and theme toggle | `templates/index.html`, `static/style.css` |
+| **Async Submission** | Validation, loading state, quick-date chips, and JSON `POST` via Fetch | `static/script.js` |
 | **Backend Server** | Route handling, payload validation, and JSON API responses | `app.py` (Flask) |
 | **Data Persistence** | Document storage in the `task_manager.submitted_tasks` collection | `db.py` (PyMongo) |
 | **Configuration** | Environment-driven connection string with local default fallback | `.env` |
@@ -64,7 +64,8 @@ task1-flask-mongodb/
 ├── assets/
 │   └── banner.svg          # Vector header graphic for documentation
 ├── static/
-│   └── script.js           # Client-side form capture and Fetch API call
+│   ├── script.js           # Form validation, live preview, theme toggle, and Fetch API call
+│   └── style.css           # Modern responsive layout, light/dark themes, and animations
 ├── templates/
 │   └── index.html          # Task submission form UI
 ├── .env                    # MongoDB connection URI configuration
