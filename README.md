@@ -26,8 +26,8 @@
 
 | Capability | Description | Technology |
 | :--- | :--- | :--- |
-| **Web Interface** | Responsive HTML5 task submission UI with live preview and theme toggle | `templates/index.html`, `static/style.css` |
-| **Async Submission** | Validation, loading state, quick-date chips, and JSON `POST` via Fetch | `static/script.js` |
+| **Web Interface** | Responsive HTML5 task submission UI with live preview and theme toggle | `templates/index.html`, `public/static/style.css` |
+| **Async Submission** | Validation, loading state, quick-date chips, and JSON `POST` via Fetch | `public/static/script.js` |
 | **Backend Server** | Route handling, payload validation, and JSON API responses | `app.py` (Flask) |
 | **Data Persistence** | Document storage in the `task_manager.submitted_tasks` collection | `db.py` (PyMongo) |
 | **Configuration** | Environment-driven connection string with local default fallback | `.env` |
@@ -38,7 +38,7 @@
 
 ```mermaid
 flowchart LR
-    A["Browser Form<br/>(index.html)"] -->|"Submit Event"| B["Fetch Client<br/>(script.js)"]
+    A["Browser Form<br/>(index.html)"] -->|"Submit Event"| B["Fetch Client<br/>(public/static/script.js)"]
     B -->|"POST /submit<br/>JSON Payload"| C["Flask API<br/>(app.py)"]
     C -->|"Validate Required Fields"| D{"All Fields<br/>Present?"}
     D -->|"No"| E["HTTP 400<br/>Validation Error"]
@@ -63,9 +63,10 @@ flowchart LR
 task1-flask-mongodb/
 ├── assets/
 │   └── banner.svg          # Vector header graphic for documentation
-├── static/
-│   ├── script.js           # Form validation, live preview, theme toggle, and Fetch API call
-│   └── style.css           # Modern responsive layout, light/dark themes, and animations
+├── public/
+│   └── static/
+│       ├── script.js       # Form validation, live preview, theme toggle, and Fetch API call
+│       └── style.css       # Modern responsive layout, light/dark themes, and animations
 ├── templates/
 │   └── index.html          # Task submission form UI
 ├── .env                    # MongoDB connection URI configuration
